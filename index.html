@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Yeison 💖</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial;
+
+    /* IMAGEN DE FONDO */
+    background: url("fondo.jpg") no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* CAPA OSCURA PARA QUE SE VEA BONITO */
+body::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    top: 0;
+    left: 0;
+}
+
+/* ESTRELLAS */
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
+}
+
+/* NOMBRE CON LUCES */
+h1 {
+    position: absolute;
+    width: 100%;
+    top: 30%;
+    text-align: center;
+    font-size: 55px;
+    color: white;
+    z-index: 2;
+    text-shadow:
+        0 0 10px #ff00ff,
+        0 0 20px #ff00ff,
+        0 0 40px #00ffff;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff00ff; }
+    to { text-shadow: 0 0 30px #00ffff; }
+}
+
+/* TEXTO */
+h2 {
+    position: absolute;
+    width: 100%;
+    top: 42%;
+    text-align: center;
+    color: white;
+    font-size: 28px;
+    z-index: 2;
+}
+
+/* PALABRAS */
+.word {
+    position: absolute;
+    color: white;
+    font-size: 18px;
+    animation: float 10s linear infinite;
+    z-index: 2;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(-10vh);
+        opacity: 1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MÚSICA -->
+<audio autoplay loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<h1>Yeison 💖</h1>
+<h2>Te amo tres millones ✨</h2>
+
+<script>
+/* ESTRELLAS */
+for (let i = 0; i < 150; i++) {
+    let star = document.createElement("div");
+    star.className = "star";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.animationDuration = (1 + Math.random() * 3) + "s";
+    document.body.appendChild(star);
+}
+
+/* PALABRAS */
+const palabras = [
+    "Eres mi universo 💖",
+    "Mi lugar favorito",
+    "Siempre tú ✨",
+    "Mi felicidad",
+    "Contigo todo",
+    "Te amo infinito",
+    "Mi corazón es tuyo",
+    "Eres especial 💕"
+];
+
+function crearPalabra() {
+    const palabra = document.createElement("div");
+    palabra.classList.add("word");
+    palabra.innerText = palabras[Math.floor(Math.random() * palabras.length)];
+    
+    palabra.style.left = Math.random() * 100 + "vw";
+    
+    document.body.appendChild(palabra);
+
+    setTimeout(() => palabra.remove(), 10000);
+}
+
+setInterval(crearPalabra, 600);
+</script>
+
+</body>
+</html>
